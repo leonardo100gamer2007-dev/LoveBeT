@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Ordem correta das partes: 1 -> 2 -> 3
+PARTE1="${1:-parte1}"
+PARTE2="${2:-parte2}"
+PARTE3="${3:-parte3}"
+ARQUIVO_FINAL="arquivo_completo.zip"
+PASTA_SAIDA="extraido"
+
+for f in "$PARTE1" "$PARTE2" "$PARTE3"; do
+  if [[ ! -f "$f" ]]; then
+    echo "Erro: arquivo não encontrado -> $f" >&2
+    exit 1
+  fi
+done
+
+echo "Unindo partes na ordem: $PARTE1 -> $PARTE2 -> $PARTE3..."
+cat "$PARTE1" "$PARTE2" "$PARTE3" > "$ARQUIVO_FINAL"
+
+echo "Extraindo $ARQUIVO_FINAL para ./$PASTA_SAIDA..."
+mkdir -p "$PASTA_SAIDA"
+unzip -o -q "$ARQUIVO_FINAL" -d "$PASTA_SAIDA"
+
+echo "Concluído com sucesso em ./$PASTA_SAIDA"
